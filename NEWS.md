@@ -1,3 +1,9 @@
+# libr 1.4.3
+
+* Restored ability to write SAS datasets due to recent upgrade of 
+**haven** package. Requires **haven** v2.6.0 or greater.
+
+
 # libr 1.4.2
 
 * Fixed bug on `libname()` function sas7bdat engine where empty variables

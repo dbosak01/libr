@@ -89,10 +89,7 @@ e$env <- parent.frame()
 #' type information than either csv or Excel.  In most cases, you will not 
 #' need to define import specifications for SAS® datasets.  The sas7bdat engine
 #' interprets empty strings, single blanks, and a single dot (".") as missing
-#' values. While the import of SAS® datasets is fairly reliable, sas7bdat files 
-#' cannot be written or exported with the sas7bdat engine.
-#' In these cases, it is recommended to export to another file format, such
-#' as csv, dbf, or parquet, and then import into SAS®.}
+#' values.}
 #' \item{\strong{xpt}: The SAS® transport file engine.  Transport format is 
 #' a platform independent file format.  Similar to SAS® datasets, it 
 #' provides data type information.  In most cases, you will not need to 
@@ -813,9 +810,6 @@ lib_add <- function(x, ..., name = NULL) {
     else 
       typ <- "rds"
     
-    if (tolower(typ) == "sas7bdat")
-      message("Writing to 'sas7bdat' not supported.")
-    
     i <- 1
     for (nm in nms) {
       
@@ -941,9 +935,7 @@ lib_replace <- function(x, ...,  name = NULL) {
       typ <- attr(x, "engine")
     else 
       typ <- "rds"
-    
-    if (tolower(typ) == "sas7bdat")
-      message("Writing to 'sas7bdat' not supported.")
+  
     
     i <- 1
     for (nm in nms) {
@@ -1101,7 +1093,7 @@ lib_remove <- function(x, name) {
 #' behavior, use the \code{force} option to force \code{lib_write} to write
 #' every data file to disk.
 #' 
-#' Note that writing sas7bdat files to disk is not supported.
+#' Note that since \strong{libr} v1.4.3, writing sas7bdat files is supported. 
 #' 
 #' @param x The data library to write. 
 #' @param force Force writing each data file to disk, even if it has not 
@@ -1175,10 +1167,6 @@ lib_write <- function(x, force = FALSE) {
       x <- lib_sync(x, lbnm)
     }
       
-    if (!is.null(attr(x, "engine"))) {
-      if (attr(x, "engine") == "sas7bdat")
-        message("Writing to 'sas7bdat' not supported.")
-    }
     
     # Get data names
     nms <- names(x)
@@ -1422,10 +1410,6 @@ lib_copy <- function(x, nm, directory_path, standard_eval = FALSE) {
   attr(cpy, "path") <- directory_path
   attr(cpy, "loaded") <- FALSE
   
-  if (!is.null(attr(x, "engine"))) {
-    if (attr(x, "engine") == "sas7bdat")
-      message("Writing to 'sas7bdat' not supported.")
-  }
 
   # Get list of dataset names
   nms <- names(cpy)
@@ -1528,8 +1512,6 @@ lib_export <- function(x, nm, directory_path, engine,
   if (length(engine) > 1)
     stop("engine parameter does not accept more than one value.")
   
-  if (tolower(engine) == "sas7bdat")
-    message("Export to 'sas7bdat' not supported.")
   
   if (!tolower(engine) %in% c("rds", "rdata", "rda", 
                               "csv", "sas7bdat", "xlsx", "xls", "xpt", 

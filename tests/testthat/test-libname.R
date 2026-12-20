@@ -647,6 +647,8 @@ test_that("lib30: sas7bdat empty variable have correct data type", {
 
 
 
+
+
 # 
 # test_that("lib24: lib_export() creates new library.", {
 #   

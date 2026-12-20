@@ -69,8 +69,7 @@ support?
 
 **A:** The package supports the following data formats: csv, sas7bdat, 
 rds, Rdata, rda, xls, xlsx, xpt, and dbf.  The `libname()` help page has a full list,
-and a short discussion of some details on each format.  Note that the sas7bdat
-file format is read-only at this time.
+and a short discussion of some details on each format.  
 
 [top](#top) 
 

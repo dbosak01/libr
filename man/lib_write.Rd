@@ -30,7 +30,7 @@ the function will overwrite the version on disk.  To override the default
 behavior, use the \code{force} option to force \code{lib_write} to write
 every data file to disk.
 
-Note that writing sas7bdat files to disk is not supported.
+Note that since \strong{libr} v1.4.3, writing sas7bdat files is supported.
 }
 \examples{
 # Create temp directory

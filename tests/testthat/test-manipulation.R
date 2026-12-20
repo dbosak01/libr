@@ -321,8 +321,7 @@ test_that("libm17: lib_add() function can add a new item and save as sas7bdat", 
 
   res <- file.exists(file.path(alt_path, "mtcars.sas7bdat"))
 
-  #expect_equal(res, TRUE)
-  expect_equal(res, FALSE) # FALSE for now
+  expect_equal(res, TRUE)
 
   lib_delete(dat)
 
@@ -344,8 +343,7 @@ test_that("libm18: lib_write() function can add a new item to sas7bdat libname f
   
   res <- file.exists(pth)
   
-  # expect_equal(res, TRUE)
-  expect_equal(res, FALSE) # For now this is false.  Hope to make it true in the future.
+  expect_equal(res, TRUE)  # True again!
   
   lib_delete(dat)
   
@@ -467,37 +465,7 @@ test_that("libm23: lib_write non-changed rds data works as expected.", {
 
 })
 
-# Copy won't work for sas7bdat
-# test_that("lib_write non-changed sas7bdat data works as expected.", {
-# 
-#   alt_path <- tempdir()
-# 
-#   libname(dat, base_path, "sas7bdat")
-# 
-#   lib_copy(dat, dat2, alt_path)
-# 
-#   info1 <- lib_info(dat2)
-# 
-#   Sys.sleep(2)
-# 
-#   lib_replace(dat2, mtcars, name = "demo_studya")
-# 
-# 
-#   info2 <- lib_info(dat2)
-# 
-# 
-#   d1 <- subset(info1, Name == "demo_studya")
-#   d2 <- subset(info2, Name == "demo_studya")
-# 
-#   d3 <- subset(info1, Name == "demo_studyb")
-#   d4 <- subset(info2, Name == "demo_studyb")
-# 
-#   expect_equal(d1[1, 5] == d2[1, 5], FALSE)
-#   expect_equal(d3[1, 5] == d4[1, 5], TRUE)
-# 
-#   lib_delete(dat2)
-# 
-# })
+
 
 test_that("libm24: lib_write non-changed xlsx data works as expected.", {
 
@@ -726,4 +694,80 @@ test_that("libm32: parquet engine works as expected.", {
   lib_delete(dat)
   lib_delete(dat2)
   
+})
+
+
+
+
+test_that("libm33: lib_write() changed sas7bdat data works as expected.", {
+  
+  
+  alt_path <- tempdir()
+  
+  libname(dat, base_path, "sas7bdat")
+  
+  lib_copy(dat, dat2, alt_path)
+  
+  
+  l1 <- lib_info(dat2)
+  
+  l1 
+  
+  expect_equal(nrow(l1), 2)
+  
+  d1 <- dat2$demo_studyb
+  
+  d1$visit[1] <- 1
+  
+  dat2$demo_studyb <- d1
+  
+  dat2$demo_studyc <- mtcars
+  
+  Sys.sleep(2)
+  
+  lib_write(dat2)
+  
+  l2 <- lib_info(dat2)
+  
+  l2
+  
+  expect_equal(nrow(l2), 3)
+  expect_equal(l1[[1, "LastModified"]] == l2[[1, "LastModified"]], TRUE)
+  expect_equal(l1[[2, "LastModified"]] == l2[[2, "LastModified"]], FALSE)
+  
+  lib_delete(dat2)
+  
+})
+
+
+# Copy now works for sas7bdat
+test_that("libm34: lib_write non-changed sas7bdat data works as expected.", {
+
+  alt_path <- tempdir()
+
+  libname(dat, base_path, "sas7bdat")
+
+  lib_copy(dat, dat2, alt_path)
+
+  info1 <- lib_info(dat2)
+
+  Sys.sleep(2)
+
+  lib_replace(dat2, mtcars, name = "demo_studya")
+
+
+  info2 <- lib_info(dat2)
+
+
+  d1 <- subset(info1, Name == "demo_studya")
+  d2 <- subset(info2, Name == "demo_studya")
+
+  d3 <- subset(info1, Name == "demo_studyb")
+  d4 <- subset(info2, Name == "demo_studyb")
+
+  expect_equal(d1[1, 5] == d2[1, 5], FALSE)
+  expect_equal(d3[1, 5] == d4[1, 5], TRUE)
+
+  lib_delete(dat2)
+
 })

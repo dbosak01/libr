@@ -168,10 +168,7 @@ engine can only read the first sheet of a workbook.}
 type information than either csv or Excel.  In most cases, you will not 
 need to define import specifications for SAS® datasets.  The sas7bdat engine
 interprets empty strings, single blanks, and a single dot (".") as missing
-values. While the import of SAS® datasets is fairly reliable, sas7bdat files 
-cannot be written or exported with the sas7bdat engine.
-In these cases, it is recommended to export to another file format, such
-as csv, dbf, or parquet, and then import into SAS®.}
+values.}
 \item{\strong{xpt}: The SAS® transport file engine.  Transport format is 
 a platform independent file format.  Similar to SAS® datasets, it 
 provides data type information.  In most cases, you will not need to 

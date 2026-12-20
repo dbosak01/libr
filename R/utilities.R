@@ -252,12 +252,14 @@ writeData <- function(x, ext, file_path, force = FALSE) {
 
   } else if (ext == "sas7bdat") {
     
-    # if (!cs_comp | force) {
-    #   if (file.exists(file_path))
-    #     file.remove(file_path)
-    #   write_sas(x, file_path)
-    #   attr(x, "checksum") <- md5sum(file_path)
-    # }
+    if (!cs_comp | force) {
+      if (file.exists(file_path))
+        file.remove(file_path)
+      write_sas(x, file_path)
+      attr(x, "checksum") <- md5sum(file_path)
+      attr(x, "length") <- sig$Length
+      attr(x, "hex") <- sig$Hex
+    }
     
   } else if (ext == "dbf") {
     
